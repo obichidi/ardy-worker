@@ -23,7 +23,7 @@ WORKDIR /app
 
 # ARDY (Apache-2.0). MotionCorrection has a C++ build — needs cmake above.
 RUN git clone --depth 1 https://github.com/nv-tlabs/ardy.git /app/ardy \
-    && pip install --no-cache-dir -e "/app/ardy[all]"
+    && pip install --no-cache-dir "/app/ardy[all]"
 
 RUN pip install --no-cache-dir runpod
 
