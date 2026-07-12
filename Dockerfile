@@ -9,7 +9,7 @@
 # The handler converts ARDY's npz output to BVH in-worker and returns the
 # text (a few hundred KB — under RunPod's output cap; no chunking needed).
 
-FROM pytorch/pytorch:2.4.1-cuda12.4-cudnn9-runtime
+FROM pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
