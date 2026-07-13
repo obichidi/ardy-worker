@@ -22,8 +22,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # ARDY (Apache-2.0). MotionCorrection has a C++ build — needs cmake above.
-RUN git clone --depth 1 https://github.com/nv-tlabs/ardy.git /app/ardy \
-    && pip install --no-cache-dir "/app/ardy[all]"
+RUN git clone --depth 1 https://github.com/nv-tlabs/ardy.git /opt/ardy-src \
+    && pip install --no-cache-dir "/opt/ardy-src[all]"
 
 RUN pip install --no-cache-dir runpod
 

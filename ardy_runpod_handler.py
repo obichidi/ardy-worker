@@ -241,7 +241,7 @@ def _generate_npz(prompt: str, duration: float, seed, cfg_weight) -> dict:
 
     out_stem = os.path.join(tempfile.mkdtemp(), "motion")
     cmd = [
-        "python", "/app/ardy/scripts/generate.py", prompt,
+        "python", "/opt/ardy-src/scripts/generate.py", prompt,
         "--duration", str(duration),
         "--model", MODEL_NAME,
         "--output", out_stem,
