@@ -30,4 +30,6 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ochidi1/ardy-motion:v1
+          tags: |
+            ochidi1/ardy-motion:b${{ github.run_number }}
+            ochidi1/ardy-motion:latest
