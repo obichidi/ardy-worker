@@ -90,11 +90,15 @@ def _euler_zxy_deg_to_mat(z: float, x: float, y: float) -> np.ndarray:
 # ─────────────────────────── skeleton probing ───────────────────────────
 
 def _skeleton_for(nbjoints: int):
-    from ardy.skeleton import SKELETON_BY_NBJOINTS  # type: ignore
-    cls = SKELETON_BY_NBJOINTS[nbjoints]
-    if isinstance(cls, (tuple, list)):
-        cls = cls[0]
-    return cls()
+    # SKELETON_BY_NBJOINTS is local to scripts/visualize.py upstream; the
+    # classes themselves are the public surface of ardy.skeleton.
+    from ardy.skeleton import (  # type: ignore
+        CoreSkeleton27, G1Skeleton34, SOMASkeleton30, SOMASkeleton77,
+    )
+    by_joints = {27: CoreSkeleton27, 30: SOMASkeleton30, 34: G1Skeleton34, 77: SOMASkeleton77}
+    if nbjoints not in by_joints:
+        raise RuntimeError(f"unsupported joint count {nbjoints}; expected {sorted(by_joints)}")
+    return by_joints[nbjoints]()
 
 
 def _joint_names(skel) -> list[str]:
